@@ -84,7 +84,7 @@ class _LoginViewState extends State<LoginView> {
                 iconPath: AppAsset.arrow,
                 isLeft: false,
                 iconSize: 12,
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: AppFontWeight.semiBold,
                 radius: 50,
               ),

@@ -5,6 +5,7 @@ import 'package:fitness_app/core/resource/app_color.dart';
 import 'package:fitness_app/core/utils/app_system_ui_overlay.dart';
 import 'package:fitness_app/core/utils/extension/app_edge_insets.dart';
 import 'package:fitness_app/core/utils/extension/app_font_weight.dart';
+import 'package:fitness_app/core/utils/extension/app_navigation.dart';
 import 'package:fitness_app/core/utils/extension/app_text_style.dart';
 import 'package:fitness_app/modules/auth/presentation/routes/register_view_initial_params.dart';
 import 'package:fitness_app/modules/auth/widgets/gender_card.dart';
@@ -64,7 +65,7 @@ class _GenderSelectionViewState extends State<GenderSelectionView> {
                 ),
                 const SizedBox(height: 30),
                 Row(
-                  spacing: 20,
+                  spacing: 10,
                   children: _genders.map((gender) {
                     return Expanded(
                       child: GestureDetector(
@@ -84,17 +85,47 @@ class _GenderSelectionViewState extends State<GenderSelectionView> {
         ),
         bottomNavigationBar: Padding(
           padding: EdgeInsets.only(
-            bottom: context.pagePadding.bottom,
+            bottom: context.pagePadding.bottom + 20,
             right: context.pagePadding.right,
             left: context.pagePadding.left,
           ),
-          child: AppButton.textButton(
-            title: 'Continue',
-            isDisable: _selectedGender == null,
-            onTap: _continueToRegister,
-            height: 50,
-            radius: 50,
-            fontWeight: AppFontWeight.semiBold,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 20,
+            children: [
+              AppButton.iconWithText(
+                title: 'Continue',
+                iconPath: AppAsset.arrow,
+                isLeft: false,
+                iconSize: 12,
+                fontSize: 18,
+                fontWeight: AppFontWeight.semiBold,
+                radius: 50,
+              ),
+              GestureDetector(
+                onTap: () => context.popPage(),
+                child: RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                    style: context.bodyText.copyWith(
+                      color: AppColor.primaryText,
+                      fontWeight: AppFontWeight.semiBold,
+                    ),
+                    children: [
+                      const TextSpan(text: "Don't have an account?"),
+                      const WidgetSpan(child: SizedBox(width: 7)),
+                      TextSpan(
+                        text: 'Signin',
+                        style: context.bodyText.copyWith(
+                          color: AppColor.primary,
+                          fontWeight: AppFontWeight.semiBold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

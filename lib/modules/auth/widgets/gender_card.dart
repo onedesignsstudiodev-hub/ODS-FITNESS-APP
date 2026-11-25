@@ -28,9 +28,10 @@ class GenderCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(32),
         boxShadow: [
           BoxShadow(
-            color: AppColor.black,
+            color: AppColor.black.withValues(alpha: 0.15),
             offset: Offset(0, 0),
-            // spreadRadius: 1,
+            blurRadius: 15,
+            // spreadRadius: ,
           ),
         ],
       ),
@@ -39,6 +40,8 @@ class GenderCard extends StatelessWidget {
           Positioned.fill(top: 10, child: AppImage.asset(assetPath: imageUrl)),
           Positioned(
             bottom: 0,
+            left: 0,
+            right: 0,
             child: Container(
               width: MediaQuery.of(context).size.width * 0.425,
               height: 100,
