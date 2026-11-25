@@ -99,7 +99,7 @@ class _LoginViewState extends State<LoginView> {
             context.pagePadding.bottom + 20,
           ),
           child: GestureDetector(
-            onTap: () => context.pushNamed(AppRouteNames.register),
+            onTap: () => context.pushNamed(AppRouteNames.genderSelection),
             child: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(

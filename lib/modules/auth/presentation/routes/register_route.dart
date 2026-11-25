@@ -14,7 +14,9 @@ class RegisterRoute {
     name: name,
     path: path,
     builder: (_, state) {
-      final params = RegisterViewInitialParams.fromUri(state.uri);
+      final params = state.extra == null
+          ? RegisterViewInitialParams.fromUri(state.uri)
+          : RegisterViewInitialParams.fromExtra(state.extra);
       final bloc = getIt<RegisterBloc>(param1: params);
 
       return RegisterView(bloc: bloc);

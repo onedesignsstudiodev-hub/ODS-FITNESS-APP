@@ -29,6 +29,14 @@ import 'package:fitness_app/modules/auth/presentation/blocs/register/register_bl
 import 'package:fitness_app/modules/auth/presentation/routes/register_view_initial_params.dart';
 import 'package:fitness_app/modules/auth/presentation/validator/register_validator.dart';
 
+import 'package:fitness_app/modules/auth/data/datasource/gender_selection_remote_data_source.dart';
+import 'package:fitness_app/modules/auth/data/datasource/gender_selection_remote_data_source_impl.dart';
+import 'package:fitness_app/modules/auth/data/rest_api/gender_selection_rest_api_repo.dart';
+import 'package:fitness_app/modules/auth/domain/repository/gender_selection_repo.dart';
+import 'package:fitness_app/modules/auth/domain/usecase/gender_selection_use_case.dart';
+import 'package:fitness_app/modules/auth/presentation/blocs/gender_selection/gender_selection_bloc.dart';
+import 'package:fitness_app/modules/auth/presentation/routes/gender_selection_view_initial_params.dart';
+
 void getInstance() {
   getIt = GetIt.instance;
   if (!getIt.isRegistered<NetworkService>()) {
@@ -109,5 +117,32 @@ void getInstance() {
         .registerFactoryParam<RegisterBloc, RegisterViewInitialParams, dynamic>(
           (params, _) => RegisterBloc(params, getIt()),
         );
+  }
+
+  // <<<<<<<<<<<<<<<<<<<<<<<  GenderSelection  >>>>>>>>>>>>>>>>>>>>>>>
+  if (!getIt.isRegistered<GenderSelectionRemoteDataSource>()) {
+    getIt.registerSingleton<GenderSelectionRemoteDataSource>(
+      GenderSelectionRemoteDataSourceImpl(getIt(), getIt()),
+    );
+  }
+
+  if (!getIt.isRegistered<GenderSelectionRepo>()) {
+    getIt.registerSingleton<GenderSelectionRepo>(
+      GenderSelectionRestApiRepo(getIt()),
+    );
+  }
+
+  if (!getIt.isRegistered<GenderSelectionUseCase>()) {
+    getIt.registerSingleton<GenderSelectionUseCase>(
+      GenderSelectionUseCase(getIt()),
+    );
+  }
+
+  if (!getIt.isRegistered<GenderSelectionBloc>()) {
+    getIt.registerFactoryParam<
+      GenderSelectionBloc,
+      GenderSelectionViewInitialParams,
+      dynamic
+    >((params, _) => GenderSelectionBloc(params, getIt()));
   }
 }

@@ -11,7 +11,7 @@ extension AppTextStyle on BuildContext {
   TextStyle get titleText =>
       AppText().titleText.copyWith(color: AppColor.primaryText);
   TextStyle get headingText =>
-      AppText().headingText.copyWith(color: AppColor.headingText);
+      AppText().headingText.copyWith(color: AppColor.primaryText);
   TextStyle get subHeadingText =>
       AppText().subHeadingText.copyWith(color: AppColor.headingText);
 

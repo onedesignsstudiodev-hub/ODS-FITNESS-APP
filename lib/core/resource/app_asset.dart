@@ -15,6 +15,8 @@ class AppAsset {
   static const String onboardingOne = '$imageUrl/onboarding_one.jpg';
   static const String onboardingTwo = '$imageUrl/onboarding_two.jpg';
   static const String onboardingThree = '$imageUrl/onboarding_three.jpg';
+  static const String male = '$imageUrl/male.png';
+  static const String female = '$imageUrl/female.png';
 
   
   //Icons
