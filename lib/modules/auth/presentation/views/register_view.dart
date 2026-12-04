@@ -33,7 +33,7 @@ class _RegisterViewState extends State<RegisterView> {
 
   @override
   Widget build(BuildContext context) {
-    final gender = widget.bloc.initialParams.gender;
+    // final gender = widget.bloc.initialParams.gender; gender value comment
 
     return Scaffold(
       extendBodyBehindAppBar: true,
