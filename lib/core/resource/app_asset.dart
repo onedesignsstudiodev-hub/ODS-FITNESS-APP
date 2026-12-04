@@ -17,6 +17,7 @@ class AppAsset {
   static const String onboardingThree = '$imageUrl/onboarding_three.jpg';
   static const String male = '$imageUrl/male.png';
   static const String female = '$imageUrl/female.png';
+  static const String flag = '$imageUrl/flag.png';
 
   
   //Icons
@@ -26,5 +27,6 @@ class AppAsset {
   static String image = '$iconUrl/image.svg';
   static String email = '$iconUrl/email.svg';
   static String arrow = '$iconUrl/arrow.svg';
+  // static String flag = '$iconUrl/flag.svg';
 
 }

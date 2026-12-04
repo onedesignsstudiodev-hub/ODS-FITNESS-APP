@@ -94,7 +94,7 @@ class _LoginViewState extends State<LoginView> {
         bottomNavigationBar: Padding(
           padding: EdgeInsets.fromLTRB(
             context.pagePadding.left,
-            context.pagePadding.top,
+            10,
             context.pagePadding.right,
             context.pagePadding.bottom + 20,
           ),

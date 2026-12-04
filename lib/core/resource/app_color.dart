@@ -27,7 +27,7 @@ class AppColor {
   static const Color secondaryText = Color(0xFFF4F5F0);
   static const Color headingText = Color(0xFF90A4AE);
   static const Color highlightText = Color(0xFFB0BEC5);
-  static const Color baseText = Color(0xFFB0BEC5);
+  static const Color baseText = Color(0xFF4A4C48);
 
   static const Color disabledText = Color(0xFF90A4AE);
   static const Color errorText = Color(0xFFD32F2F);

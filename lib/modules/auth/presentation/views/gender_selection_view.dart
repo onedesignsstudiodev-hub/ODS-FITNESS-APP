@@ -94,6 +94,8 @@ class _GenderSelectionViewState extends State<GenderSelectionView> {
             spacing: 20,
             children: [
               AppButton.iconWithText(
+                onTap: _continueToRegister,
+                isDisable: _selectedGender == null,
                 title: 'Continue',
                 iconPath: AppAsset.arrow,
                 isLeft: false,
